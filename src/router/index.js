@@ -3,11 +3,6 @@ import { createRouter, createWebHistory } from 'vue-router';
 
 const routes = [
   {
-    path: '/',
-    name: 'Home',
-    component: () => import('@/pages/home/HomePage.vue'),
-  },
-  {
     path: '/login',
     name: 'Login',
     component: () => import('@/pages/auth/LoginPage.vue'),
@@ -18,14 +13,19 @@ const routes = [
     component: () => import('@/pages/auth/RegisterPage.vue'),
   },
   {
-    path: '/dashboard',
-    name: 'Dashboard',
-    component: () => import('@/pages/dashboard/DashboardPage.vue'),
-  },
-  {
     path: '/',
-    component: () => import('@/components/layout'),
+    component: () => import('@/components/layout/AppLayout.vue'),
     children: [
+      {
+        path: '/home',
+        name: 'Home',
+        component: () => import('@/pages/home/HomePage.vue'),
+      },
+      {
+        path: '/dashboard',
+        name: 'Dashboard',
+        component: () => import('@/pages/dashboard/DashboardPage.vue'),
+      },
       {
         path: 'profile',
         name: 'Profile',

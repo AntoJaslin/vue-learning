@@ -15,6 +15,7 @@
 </template>
 <script setup>
 import { ref } from "vue";
+import { defineEmits } from "vue";
 
 const variants = ["elevated", "flat", "tonal", "outlined"];
 const color = ref("indigo");

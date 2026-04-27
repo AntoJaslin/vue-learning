@@ -10,5 +10,6 @@
     }
 </style>
 <script setup>
-    const props = defineProps(['modelValue'])
+import { defineProps } from "vue";
+const props = defineProps(['modelValue'])
 </script>

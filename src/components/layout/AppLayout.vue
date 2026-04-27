@@ -10,8 +10,8 @@
   </v-card>
 </template>
 <script setup>
-// import AppToolbar from './AppToolbar.vue';
-// import AppDrawer from './AppDrawer.vue';
+import AppToolbar from './AppToolbar.vue';
+import AppDrawer from './AppDrawer.vue';
 
 import { ref, watch } from "vue";
 

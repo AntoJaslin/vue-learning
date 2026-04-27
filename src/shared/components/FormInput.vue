@@ -1,34 +1,32 @@
 <template>
   <div>
     <v-text-field
-      :v-model="value"
       :readonly="loading"
-      :rules="[isRequired]"
+      :rules="validations"
       class="mb-2"
       :label="label"
       variant="outlined"
       :placeholder="placeholder"
-      :type="type"
+      :type="viewPassword ? 'text' : type"
       clearable
+      :append-inner-icon="hasViewPasswordToggle ? (viewPassword ? 'mdi-eye' : 'mdi-eye-off') : ''"
+      @click:append-inner="toggleViewPassword"
+      :model-value="modelValue"
+      @update:modelValue="emit('update:modelValue', $event)"
     ></v-text-field>
   </div>
 </template>
 <script setup>
-import { defineProps } from "vue";
+import { defineProps, defineEmits } from "vue";
+import { ref } from "vue";
 
-const props = defineProps(["id", "label", "type", "value", "placeholder", "isRequired"]);
+const props = defineProps(["id", "label", "type", "value", "placeholder", "validations", "hasViewPasswordToggle", "modelValue"]);
+const emit = defineEmits(['update:modelValue'])
 
-console.log("props: ", props)
+const viewPassword = ref(false)
 
-// const isValid = computed(() => {
-//   // Add validation logic based on the field type if needed
-//   return props.value || !props.isRequired;
-// });
+function toggleViewPassword () {
+  viewPassword.value = !viewPassword.value
+}
 
-// const errorMessage = computed(() => {
-//   if (!isValid.value) {
-//     return props.label + " is required";
-//   }
-//   return "";
-// });
 </script>
